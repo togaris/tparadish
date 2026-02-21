@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TParadish</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #ffffff;
+    color: #111;
+}
+
+.container {
+    padding: 20px;
+}
+
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    margin: 10px;
+    border: 1px solid #111;
+    background: white;
+    cursor: pointer;
+}
+
+button:active {
+    background: #eee;
+}
+
+#word {
+    font-size: 40px;
+    margin: 40px 0;
+}
+
+#timer {
+    font-size: 22px;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>TParadish</h1>
+
+<div id="startScreen">
+    <button onclick="startGame()">Start Game</button>
+</div>
+
+<div id="gameScreen" class="hidden">
+    <div id="timer">Time: 60</div>
+    <div id="word"></div>
+    <button onclick="correct()">Correct</button>
+    <button onclick="skip()">Skip</button>
+</div>
+
+<div id="endScreen" class="hidden">
+    <h2>Time's Up!</h2>
+    <p id="finalScore"></p>
+    <button onclick="restart()">Play Again</button>
+</div>
+
+</div>
+
+<script>
+let words = [
+"Elephant","Pizza","Titanic","Basketball","Harry Potter",
+"Superman","McDonald's","TikTok","Lion","Doctor",
+"iPhone","YouTube","Spider-Man","Shark","Airplane",
+"Teacher","Netflix","Burger","Football","Ninja"
+];
+
+let time = 60;
+let score = 0;
+let timerInterval;
+
+function startGame() {
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("gameScreen").classList.remove("hidden");
+    score = 0;
+    time = 60;
+    document.getElementById("timer").innerText = "Time: " + time;
+    nextWord();
+
+    timerInterval = setInterval(() => {
+        time--;
+        document.getElementById("timer").innerText = "Time: " + time;
+        if (time <= 0) {
+            endGame();
+        }
+    }, 1000);
+}
+
+function nextWord() {
+    let random = Math.floor(Math.random() * words.length);
+    document.getElementById("word").innerText = words[random];
+}
+
+function correct() {
+    score++;
+    nextWord();
+}
+
+function skip() {
+    nextWord();
+}
+
+function endGame() {
+    clearInterval(timerInterval);
+    document.getElementById("gameScreen").classList.add("hidden");
+    document.getElementById("endScreen").classList.remove("hidden");
+    document.getElementById("finalScore").innerText = "Your Score: " + score;
+}
+
+function restart() {
+    document.getElementById("endScreen").classList.add("hidden");
+    document.getElementById("startScreen").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
